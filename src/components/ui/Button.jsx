@@ -1,60 +1,30 @@
 // src/components/ui/Button.jsx
 const VARIANT_CLASSES = {
   primary:
-    "bg-[#3B6EF5] text-white hover:bg-[#2F5FE0] border border-transparent",
-  outline: "bg-white text-[#1A2030] border border-[#D1D9E5] hover:bg-slate-50",
+    "bg-[#3B6EF5] text-white hover:bg-[#2F5FE0] active:bg-[#2854CC] border border-transparent shadow-[0_1px_2px_rgba(59,110,245,0.2)]",
+  outline:
+    "bg-white text-[#1A2030] border border-[#D1D9E5] hover:bg-[#F8F9FC]",
 };
-
-function Spinner() {
-  return (
-    <svg
-      className="h-4 w-4 animate-spin"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle
-        cx="12"
-        cy="12"
-        r="10"
-        stroke="currentColor"
-        strokeWidth="4"
-        className="opacity-25"
-      />
-      <path
-        d="M4 12a8 8 0 018-8"
-        stroke="currentColor"
-        strokeWidth="4"
-        strokeLinecap="round"
-        className="opacity-90"
-      />
-    </svg>
-  );
-}
 
 export default function Button({
   children,
   type = "button",
   variant = "primary",
   fullWidth = false,
-  loading = false,
   disabled = false,
   onClick,
   className = "",
   ...rest
 }) {
-  const isDisabled = disabled || loading;
-
   return (
     <button
       type={type}
       onClick={onClick}
-      disabled={isDisabled}
-      aria-busy={loading || undefined}
+      disabled={disabled}
       className={[
-        "inline-flex h-10 items-center justify-center gap-2 rounded-[16px] px-4 text-[13px] font-semibold transition",
+        "inline-flex h-[42px] items-center justify-center gap-2 rounded-[8px] px-4 text-[13px] font-semibold transition-colors",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B6EF5]/40 focus-visible:ring-offset-2",
-        "disabled:cursor-not-allowed disabled:opacity-70",
+        "disabled:cursor-not-allowed disabled:opacity-60",
         VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary,
         fullWidth ? "w-full" : "",
         className,
@@ -63,7 +33,6 @@ export default function Button({
         .join(" ")}
       {...rest}
     >
-      {loading && <Spinner />}
       {children}
     </button>
   );

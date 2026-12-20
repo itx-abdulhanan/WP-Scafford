@@ -1,9 +1,11 @@
 // src/components/ui/Badge.jsx
+import { Check, AlertCircle } from "lucide-react";
+
 const BADGE_VARIANTS = {
   neutral: "bg-slate-100 text-slate-600",
   primary: "bg-[#3B6EF5]/10 text-[#3B6EF5]",
-  success: "bg-green-50 text-green-700",
-  warning: "bg-amber-50 text-amber-700",
+  success: "bg-[#F0FDF4] text-[#15803D]",
+  warning: "bg-[#FFFBEB] text-[#B45309]",
   danger: "bg-red-50 text-red-700",
 };
 
@@ -24,9 +26,12 @@ export default function Badge({
 }
 
 const ALERT_VARIANTS = {
-  error: { wrapper: "border-red-200 bg-red-50 text-red-700", role: "alert" },
+  error: {
+    wrapper: "border-red-200 bg-red-50 text-red-700",
+    role: "alert",
+  },
   success: {
-    wrapper: "border-green-200 bg-green-50 text-green-700",
+    wrapper: "border-[#86EFAC] bg-[#F0FDF4] text-[#15803D]",
     role: "status",
   },
 };
@@ -38,27 +43,13 @@ export function Alert({ variant = "error", children, className = "" }) {
   return (
     <div
       role={role}
-      className={`flex items-start gap-2 rounded-[16px] border px-3 py-2.5 text-[12px] ${wrapper} ${className}`}
+      className={`flex items-center gap-2 rounded-[8px] border px-3.5 py-2.5 text-[12px] font-medium ${wrapper} ${className}`}
     >
-      <svg
-        className="mt-0.5 h-3.5 w-3.5 shrink-0"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        {variant === "success" ? (
-          <path d="M5 13l4 4L19 7" />
-        ) : (
-          <>
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 8v4M12 16h.01" />
-          </>
-        )}
-      </svg>
+      {variant === "success" ? (
+        <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
+      ) : (
+        <AlertCircle className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
+      )}
       <span className="min-w-0 break-words">{children}</span>
     </div>
   );

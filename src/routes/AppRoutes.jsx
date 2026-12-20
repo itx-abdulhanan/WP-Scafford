@@ -1,19 +1,24 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import LoginPage from "../pages/auth/LoginPage";
+import MfaLoginPage from "../pages/auth/MfaLoginPage";
 import RegisterPage from "../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+import MfaSetupPage from "../pages/auth/MfaSetupPage";
 
 function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
-
       <Route path="/login" element={<LoginPage />} />
-
+      <Route path="/mfa" element={<MfaLoginPage />} />
+      <Route path="/mfa-login" element={<Navigate to="/mfa" replace />} />
       <Route path="/register" element={<RegisterPage />} />
-
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/mfa-setup" element={<MfaSetupPage />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
 }
