@@ -6,6 +6,7 @@ import RegisterPage from "../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
 import MfaSetupPage from "../pages/auth/MfaSetupPage";
+import MainDashboardPage from "../pages/dashboard/MainDashboardPage";
 
 function AppRoutes() {
   return (
@@ -18,6 +19,7 @@ function AppRoutes() {
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/mfa-setup" element={<MfaSetupPage />} />
+      <Route path="/dashboard" element={<MainDashboardPage />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );

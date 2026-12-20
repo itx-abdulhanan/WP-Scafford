@@ -39,7 +39,7 @@ export default function MfaLoginPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate("/mfa-setup");
+    navigate("/dashboard");
   };
 
   return (
