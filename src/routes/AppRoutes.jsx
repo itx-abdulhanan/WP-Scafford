@@ -14,6 +14,8 @@ import ProfileSettingsPage from "../pages/settings/ProfileSettingsPage";
 import AuditLogsPage from "../pages/audit/AuditLogsPage";
 import DeploymentsListPage from "../pages/deployments/DeploymentsListPage";
 import DeploymentDetailPage from "../pages/deployments/DeploymentDetailPage";
+import ErrorAlertsCenterPage from "../pages/alerts/ErrorAlertsCenterPage";
+import SelfHealingActivityPage from "../pages/selfHealing/SelfHealingActivityPage";
 
 function AppRoutes() {
   return (
@@ -31,6 +33,8 @@ function AppRoutes() {
       <Route path="/sites/:siteId" element={<SiteDetailPage />} />
       <Route path="/deployments" element={<DeploymentsListPage />} />
       <Route path="/deployments/:deploymentId" element={<DeploymentDetailPage />} />
+      <Route path="/alerts" element={<ErrorAlertsCenterPage />} />
+      <Route path="/self-healing" element={<SelfHealingActivityPage />} />
       <Route path="/billing" element={<SubscriptionBillingPage />} />
       <Route path="/settings" element={<ProfileSettingsPage />} />
       <Route path="/audit-logs" element={<AuditLogsPage />} />
