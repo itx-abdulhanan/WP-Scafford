@@ -16,6 +16,9 @@ import DeploymentsListPage from "../pages/deployments/DeploymentsListPage";
 import DeploymentDetailPage from "../pages/deployments/DeploymentDetailPage";
 import ErrorAlertsCenterPage from "../pages/alerts/ErrorAlertsCenterPage";
 import SelfHealingActivityPage from "../pages/selfHealing/SelfHealingActivityPage";
+import AiPromptInterfacePage from "../pages/ai/AiPromptInterfacePage";
+import PromptHistoryPage from "../pages/ai/PromptHistoryPage";
+import GeneratedCodeReviewPage from "../pages/ai/GeneratedCodeReviewPage";
 
 function AppRoutes() {
   return (
@@ -31,6 +34,9 @@ function AppRoutes() {
       <Route path="/dashboard" element={<MainDashboardPage />} />
       <Route path="/sites" element={<SitesListPage />} />
       <Route path="/sites/:siteId" element={<SiteDetailPage />} />
+      <Route path="/ai-prompts" element={<AiPromptInterfacePage />} />
+      <Route path="/ai-prompts/history" element={<PromptHistoryPage />} />
+      <Route path="/ai-prompts/review" element={<GeneratedCodeReviewPage />} />
       <Route path="/deployments" element={<DeploymentsListPage />} />
       <Route path="/deployments/:deploymentId" element={<DeploymentDetailPage />} />
       <Route path="/alerts" element={<ErrorAlertsCenterPage />} />
