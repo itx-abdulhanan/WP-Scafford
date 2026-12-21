@@ -34,7 +34,8 @@ function AppRoutes() {
       <Route path="/dashboard" element={<MainDashboardPage />} />
       <Route path="/sites" element={<SitesListPage />} />
       <Route path="/sites/:siteId" element={<SiteDetailPage />} />
-      <Route path="/ai-prompts" element={<AiPromptInterfacePage />} />
+      <Route path="/ai-prompts" element={<PromptHistoryPage />} />
+      <Route path="/ai-prompts/interface" element={<AiPromptInterfacePage />} />
       <Route path="/ai-prompts/history" element={<PromptHistoryPage />} />
       <Route path="/ai-prompts/review" element={<GeneratedCodeReviewPage />} />
       <Route path="/deployments" element={<DeploymentsListPage />} />

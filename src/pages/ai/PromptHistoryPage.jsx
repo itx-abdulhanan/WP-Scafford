@@ -273,7 +273,7 @@ export default function PromptHistoryPage() {
                             <button
                               type="button"
                               onClick={() =>
-                                navigate("/ai-prompts/review", {
+                                navigate("/ai-prompts/interface", {
                                   state: {
                                     prompt: {
                                       fullPrompt: row.fullText,
@@ -291,7 +291,18 @@ export default function PromptHistoryPage() {
                           ) : row.resultType === "errors" ? (
                             <button
                               type="button"
-                              onClick={() => navigate("/alerts")}
+                              onClick={() =>
+                                navigate("/ai-prompts/interface", {
+                                  state: {
+                                    prompt: {
+                                      fullPrompt: row.fullText,
+                                      site: row.site,
+                                      codeType: row.codeType,
+                                      submitted: row.submitted,
+                                    },
+                                  },
+                                })
+                              }
                               className="text-[#3B6EF5] hover:underline"
                             >
                               View Errors →

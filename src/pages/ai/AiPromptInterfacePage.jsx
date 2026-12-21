@@ -1,6 +1,6 @@
 // src/pages/ai/AiPromptInterfacePage.jsx
 import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Check, Plus, Search } from "lucide-react";
 import DashboardLayout from "../../components/layout/DashboardLayout";
 
@@ -220,11 +220,24 @@ function AiAvatar() {
 
 export default function AiPromptInterfacePage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const passedPrompt = location.state?.prompt;
+
+  const initialMatched = passedPrompt?.fullPrompt
+    ? INITIAL_HISTORY.find(
+      (p) =>
+        p.fullPrompt.toLowerCase() === passedPrompt.fullPrompt.toLowerCase(),
+    )
+    : null;
 
   const [prompts, setPrompts] = useState(INITIAL_HISTORY);
-  const [selectedId, setSelectedId] = useState(INITIAL_HISTORY[0].id);
+  const [selectedId, setSelectedId] = useState(
+    initialMatched?.id || INITIAL_HISTORY[0].id,
+  );
   const [historySearch, setHistorySearch] = useState("");
-  const [targetSite, setTargetSite] = useState("starter-blog.com");
+  const [targetSite, setTargetSite] = useState(
+    initialMatched?.site || passedPrompt?.site || "starter-blog.com",
+  );
   const [promptInput, setPromptInput] = useState("");
   const [discardedIds, setDiscardedIds] = useState([]);
 
@@ -298,7 +311,7 @@ export default function AiPromptInterfacePage() {
           <div className="p-4">
             <div className="flex items-center justify-between gap-2">
               <Link
-                to="/ai-prompts/history"
+                to="/ai-prompts"
                 className="text-[13px] font-bold tracking-[-0.01em] text-[#1A2030] hover:text-[#3B6EF5]"
               >
                 Prompt History
@@ -338,16 +351,14 @@ export default function AiPromptInterfacePage() {
                   <button
                     type="button"
                     onClick={() => handleSelectPrompt(item)}
-                    className={`w-full rounded-[8px] px-3 py-2.5 text-left transition-colors ${
-                      isSelected
+                    className={`w-full rounded-[8px] px-3 py-2.5 text-left transition-colors ${isSelected
                         ? "bg-[#EFF6FF]"
                         : "hover:bg-[#F8FAFC]"
-                    }`}
+                      }`}
                   >
                     <p
-                      className={`truncate text-[12px] font-semibold ${
-                        isSelected ? "text-[#3B6EF5]" : "text-[#1A2030]"
-                      }`}
+                      className={`truncate text-[12px] font-semibold ${isSelected ? "text-[#3B6EF5]" : "text-[#1A2030]"
+                        }`}
                     >
                       {item.title}
                     </p>
@@ -372,7 +383,7 @@ export default function AiPromptInterfacePage() {
 
           <div className="border-t border-[#E5EAF2] px-4 py-2.5 text-center">
             <Link
-              to="/ai-prompts/history"
+              to="/ai-prompts"
               className="text-[11px] font-medium text-[#3B6EF5] hover:underline"
             >
               View All Prompt History →
@@ -504,7 +515,7 @@ export default function AiPromptInterfacePage() {
                   <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
                     <button
                       type="button"
-                      onClick={() => navigate("/deployments/D-142")}
+                      onClick={() => navigate("/ai-prompts")}
                       className="inline-flex h-[34px] items-center justify-center rounded-[6px] bg-[#3B6EF5] px-4 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#2F5FE0]"
                     >
                       Approve &amp; Deploy
