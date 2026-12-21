@@ -9,6 +9,9 @@ import MfaSetupPage from "../pages/auth/MfaSetupPage";
 import MainDashboardPage from "../pages/dashboard/MainDashboardPage";
 import SitesListPage from "../pages/sites/SitesListPage";
 import SiteDetailPage from "../pages/sites/siteDetail/SiteDetailPage";
+import SubscriptionBillingPage from "../pages/billing/SubscriptionBillingPage";
+import ProfileSettingsPage from "../pages/settings/ProfileSettingsPage";
+import AuditLogsPage from "../pages/audit/AuditLogsPage";
 
 function AppRoutes() {
   return (
@@ -24,6 +27,9 @@ function AppRoutes() {
       <Route path="/dashboard" element={<MainDashboardPage />} />
       <Route path="/sites" element={<SitesListPage />} />
       <Route path="/sites/:siteId" element={<SiteDetailPage />} />
+      <Route path="/billing" element={<SubscriptionBillingPage />} />
+      <Route path="/settings" element={<ProfileSettingsPage />} />
+      <Route path="/audit-logs" element={<AuditLogsPage />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
