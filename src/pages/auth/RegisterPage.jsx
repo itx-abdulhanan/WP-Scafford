@@ -27,7 +27,7 @@ export default function RegisterPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate("/mfa-setup");
+    navigate("/dashboard");
   };
 
   return (
