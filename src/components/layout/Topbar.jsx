@@ -3,6 +3,7 @@ import { Bell, Menu, Search } from "lucide-react";
 
 export default function Topbar({
   title = "Dashboard",
+  leftContent = null,
   searchValue = "",
   onSearchChange,
   onMenuClick,
@@ -18,9 +19,13 @@ export default function Topbar({
         >
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="truncate text-[20px] font-bold tracking-[-0.02em] text-[#1A2030]">
-          {title}
-        </h1>
+        {leftContent ? (
+          <div className="flex min-w-0 items-center gap-4">{leftContent}</div>
+        ) : (
+          <h1 className="truncate text-[20px] font-bold tracking-[-0.02em] text-[#1A2030]">
+            {title}
+          </h1>
+        )}
       </div>
 
       {/* Right controls group (Figma Group 92: 374px × 34px) */}

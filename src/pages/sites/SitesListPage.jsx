@@ -1,5 +1,6 @@
 // src/pages/sites/SitesListPage.jsx
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Plus } from "lucide-react";
 import DashboardLayout from "../../components/layout/DashboardLayout";
 import Button from "../../components/ui/Button";
@@ -121,6 +122,7 @@ const STATUS_STYLES = {
 };
 
 export default function SitesListPage() {
+  const navigate = useNavigate();
   const [sites, setSites] = useState(INITIAL_SITES);
   const [activeFilter, setActiveFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -224,6 +226,7 @@ export default function SitesListPage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={() => navigate(`/sites/${encodeURIComponent(site.name)}`, { state: { site } })}
             className="inline-flex h-[28px] items-center justify-center rounded-[6px] border border-[#D1D9E5] bg-white px-3 text-[12px] font-medium text-[#1A2030] transition-colors hover:bg-[#F8F9FC]"
           >
             View

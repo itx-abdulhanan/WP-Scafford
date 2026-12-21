@@ -8,6 +8,7 @@ import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
 import MfaSetupPage from "../pages/auth/MfaSetupPage";
 import MainDashboardPage from "../pages/dashboard/MainDashboardPage";
 import SitesListPage from "../pages/sites/SitesListPage";
+import SiteDetailPage from "../pages/sites/siteDetail/SiteDetailPage";
 
 function AppRoutes() {
   return (
@@ -22,6 +23,7 @@ function AppRoutes() {
       <Route path="/mfa-setup" element={<MfaSetupPage />} />
       <Route path="/dashboard" element={<MainDashboardPage />} />
       <Route path="/sites" element={<SitesListPage />} />
+      <Route path="/sites/:siteId" element={<SiteDetailPage />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
