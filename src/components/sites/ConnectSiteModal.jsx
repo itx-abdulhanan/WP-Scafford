@@ -117,7 +117,7 @@ export default function ConnectSiteModal({ isOpen, onClose, onSiteAdded }) {
 
   const handleGoToDashboard = () => {
     resetAndClose();
-    navigate("/dashboard");
+    navigate("/sites");
   };
 
   return (
